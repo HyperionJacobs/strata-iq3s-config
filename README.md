@@ -11,11 +11,13 @@ Strata 引擎跑 **Qwen3.8-Flash-Next-IQ3_S**（GSQ-RCO IQ3_S 量化、Q8 engram
 - ESP（experimental_speed_projection，拒绝向量投影，layer range 4-44）开关落在
   `settings/*.shared-settings.json`：true=抑制拒绝更配合，false=原声。服务级、落盘、重启粘回。
 
-## 硬件环境
+## 硬件环境（2026-12-06 实读）
 
-- GPU: Tesla V100 SXM2 16 GB (SM70, CUDA 12)
-- 内存: 94.1 GiB DDR3L ECC REG（双阵列拓扑，非三通道）
-- 磁盘权重 + 内存映射加载；显存常驻 KV 见配置 `--kv-resident`
+- CPU: Intel Xeon E5-2686 v4 @ 2.30GHz，36 线程；主板 HUANANZHI
+- 内存: 4 × 32 GiB DDR3 ECC REG 1866 MT/s（dmidecode 实测，配置电压 1.2V），A1/B1/C1/D1 四槽全插；MemTotal 125.6 GiB
+- GPU: Tesla V100-SXM2-16GB（SM70 / Volta），驱动 580.178.04，CUDA 12
+- 显存分配: `--vram-reserve-mib 1280`；KV int8 常驻 32768 token（见配置）
+- 权重 78.1 GiB 经内存映射加载（磁盘型号与挂载按老大要求不写）
 
 ## 配置要点（profiles/iq3s-current.json）
 
