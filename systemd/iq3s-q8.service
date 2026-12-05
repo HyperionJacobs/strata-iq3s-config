@@ -1,0 +1,23 @@
+[Unit]
+Description=Strata IQ3_S (Qwen3.8-Flash-Next, Q8 engram, DFlash2, ESP) port 8080
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/zhou/.local/share/strata/components/control/0.1.74.4
+Environment=HOME=/home/zhou
+Environment=STRATA_SM70_TABLE=1
+Environment=STRATA_ROUTE_TAIL_SKIP=7
+Environment=STRATA_MMQ_KQ=1
+# profile 走软链 /home/zhou/setup/iq3s-current.json，换档只改软链 + restart
+ExecStart=/home/zhou/.local/share/strata/components/control/0.1.74.4/python/bin/python3.12 /home/zhou/.local/share/strata/components/control/0.1.74.4/strata.py serve --profile /home/zhou/setup/iq3s-current.json
+Restart=on-failure
+RestartSec=20
+TimeoutStartSec=0
+TimeoutStopSec=30
+KillMode=mixed
+StandardOutput=append:/home/zhou/setup/iq3s-q8.log
+StandardError=append:/home/zhou/setup/iq3s-q8.log
+
+[Install]
+WantedBy=default.target
